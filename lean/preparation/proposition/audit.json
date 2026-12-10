@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two and cardinality three are admitted, while dimension one and sets of size at most two are outside the stated range.",
+      "clause": "domain",
+      "conclusion": "The full biconditional is required for each family satisfying these bounds and the two state hypotheses.",
+      "definitions": "A state on a d-dimensional complex Hilbert space is expressed in an orthonormal basis as a square complex matrix.",
+      "dependencies": "Fin d indexes the chosen basis and Fin n indexes an enumeration of the given finite set.",
+      "hypotheses": "The lower bounds two on dimension and three on cardinality come from the conventions on page 2.",
+      "nonvacuity": "The three states in the qubit example on page 5 give an actual family at d = 2 and n = 3.",
+      "quantifiers": "The universal binders range over every dimension, state count and matrix family, in that order.",
+      "scope_and_credit": "The bounds come from Guo, Pan, Wang and Du on page 2 and apply to their Conjecture 1 on page 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Duplicate entries in an enumeration fail the set-cardinality condition.",
+      "clause": "distinctness",
+      "conclusion": "The biconditional applies to the resulting n-element set, in any enumeration.",
+      "definitions": "An injective enumeration of Fin n has an image with cardinality exactly n.",
+      "dependencies": "Injectivity applies to ρ, while the separate word map w can reuse its state indices.",
+      "hypotheses": "Distinctness is a hypothesis on the enumeration of the density matrices.",
+      "nonvacuity": "The three qubit states on page 5 have different Bloch vectors and therefore different density matrices.",
+      "quantifiers": "Injectivity requires every two different elements of Fin n to index different matrices.",
+      "scope_and_credit": "Appendix C states the claim for a set. Page 2 defines n as its cardinality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The semidefinite predicate allows singular density matrices, including rank-one projectors.",
+      "clause": "density",
+      "conclusion": "The printed biconditional applies to families of density matrices, with pure and mixed states allowed.",
+      "definitions": "For these complex matrices PosSemidef includes Hermitian symmetry, and Matrix.trace sums the diagonal.",
+      "dependencies": "The open ComplexOrder and Matrix scopes give the complex matrix order and notation used by the target.",
+      "hypotheses": "Positive semidefiniteness and trace one encode membership in the paper’s density-state space S(d).",
+      "nonvacuity": "The qubit example on page 5 includes three distinct rank-one states with trace one.",
+      "quantifiers": "For each state index j the positive semidefinite and trace-one properties both hold.",
+      "scope_and_credit": "The paper uses density operators in Eq. (1) and names the state space S(d) on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is an allowed unitary whenever the original matrices already have real entries.",
+      "clause": "common-unitary",
+      "conclusion": "The same U conjugates every state as UρⱼU† and makes every matrix entry real.",
+      "definitions": "An entry is real exactly when its imaginary part is zero. A common orthonormal basis change is absorbed into the single unitary.",
+      "dependencies": "The adjoint notation and unitaryGroup use Mathlib’s conjugate transpose and complex unitary matrices.",
+      "hypotheses": "The common-real-basis condition is the left side of the equivalence for each admissible density family.",
+      "nonvacuity": "The fixed upstream example uses the identity for its three diagonal qubit density matrices.",
+      "quantifiers": "One unitary is existentially bound outside all state, row and column indices.",
+      "scope_and_credit": "Page 2, §II.B gives the common-basis definition used in the Appendix C conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both implications remain in force at d = 2 and n = 3, where the permitted length is exactly three.",
+      "clause": "printed-equivalence",
+      "conclusion": "The printed positive freeness predicate stands on the left of Lean’s iff and the nonzero imaginary trace predicate stands on the right.",
+      "definitions": "The left proposition is freeness under one common unitary, and the right proposition is existence of a nonreal bounded trace word.",
+      "dependencies": "The refutation from the paper combines the page 5 triple with §I after Eq. (2). The Lean refutation uses the diagonal triple.",
+      "hypotheses": "The dimension, set cardinality, distinctness and density conditions precede the whole equivalence.",
+      "nonvacuity": "The paper’s qubit triple exhibits the right predicate, and the upstream diagonal triple exhibits the left predicate.",
+      "quantifiers": "Within each admissible family the iff relates two existential propositions, each with its own witness.",
+      "scope_and_credit": "Guo, Pan, Wang and Du state the biconditional on page 11. TrureTuring certifies its negation under the fixed PrintedConjecture.result declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For d = 2 the lower and upper endpoints are both three. For d ≥ 2 the allowed interval is nonempty.",
+      "clause": "word-length",
+      "conclusion": "The upper endpoint is d(d+1)/2. It equals the product of d and its successor divided by two, as printed in Appendix C.",
+      "definitions": "The bound is exact in natural arithmetic because the product of consecutive integers is even.",
+      "dependencies": "The lower bound makes the integer length from the manuscript equivalent to a natural length in Lean.",
+      "hypotheses": "The witness must meet both inclusive bounds on k in the stated dimension.",
+      "nonvacuity": "The page 5 qubit triple attains the permitted length k = 3 at the smallest dimension.",
+      "quantifiers": "The right side first chooses one length k and then chooses one word of that length.",
+      "scope_and_credit": "The length interval is stated in the Appendix C conjecture. Its endpoint comes from the printed d(d+1)/2 expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The word length may exceed n when the dimension permits it because w ranges over all functions from Fin k to Fin n.",
+      "clause": "ordered-trace",
+      "conclusion": "The ordered product must have nonzero imaginary trace, with either sign admitted.",
+      "definitions": "List.ofFn enumerates positions in increasing order, list product multiplies the selected matrices in that order, and trace.im reads the imaginary part.",
+      "dependencies": "Matrix multiplication, trace and complex imaginary part are the three operations in the displayed Bargmann invariant.",
+      "hypotheses": "The indices lie in the n-element state set. Their repetition is allowed by the printed index quantifier and the manuscript assumptions.",
+      "nonvacuity": "The paper’s three distinct orthogonal-axis qubit states have a word whose absolute imaginary trace is one quarter.",
+      "quantifiers": "After k is chosen, each of its positions is assigned an index in the given family.",
+      "scope_and_credit": "Eq. (1) defines the ordered trace and the last display of Conjecture 1 specifies its imaginary part.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same label can occur several times, including when the word length is larger than the number of states.",
+      "clause": "word-indices",
+      "conclusion": "Every index sequence meeting the length bounds is eligible to witness a nonreal trace.",
+      "definitions": "The word map has type Fin k to Fin n, and the density family is a separate function.",
+      "dependencies": "Fin restricts every choice to the state family. No injectivity predicate appears for the word map.",
+      "hypotheses": "Pairwise distinctness of the density family does not require different positions to select different states.",
+      "nonvacuity": "Length three at dimension two allows three distinct indices and allows repeated choices as well.",
+      "quantifiers": "Each position in Fin k can independently select any member of the same state set.",
+      "scope_and_credit": "Conjecture 1 quantifies the indices without a distinctness requirement. The frozen README makes this explicit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "15148025addcb19a01136c555149bc58edcae311ca30374dfe757be946253425",
+  "repository": "lean4human/L4H-20261210-073553-15BE-guo-pan-wang-du-2026-set-imaginarity-conjecture-1",
+  "reviewer_operation": "site-review-QXwzBUTa6-Urf6cd3sUqfv4rg7rHEzvA5V0I_6Rs9k0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Lean fragments account for the complex dimension and cardinality bounds, distinctness, density operators, one common unitary and entrywise reality, the printed iff, both word-length bounds and the ordered nonreal-trace witness. The page 2 conventions and Appendix C on page 11 together supply these obligations. The inclusions of mixed states and of repeated word indices, the absence of a k ≤ n restriction and both directions of the biconditional were checked against the exact frozen goal.",
+  "source_digest": "dd05f35b19031211732f30e996dda0300076cdc430c6d4281013c893f51dda12",
+  "target_id": "proposition"
+}
