@@ -24,6 +24,30 @@
           "value": "该猜想把密度矩阵的共同实基与长度有界的有序乘积的迹联系起来。预印本中的例子和所引 Lean 否证分别给出印刷版两个蕴含方向的反例。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admitted case d = 2 and n = 3 allows only k = 3. The upper endpoint is integral because d and d+1 are consecutive. Singular density matrices are included.",
+        "correspondence": {
+          "conclusion": "A common real basis exists if and only if some ordered product of length from three through d(d+1)/2 inclusive has nonzero imaginary trace.",
+          "correspondence": "Choose coordinates on the Hilbert space, enumerate the set and relabel the paper’s one-based indices by Fin. A common orthonormal basis change can be composed with the chosen unitary.",
+          "definitions": "An injective family of complex positive semidefinite trace-one matrices presents the density-state set. One unitary followed by entrywise reality expresses freeness, and List.ofFn gives the ordered trace word.",
+          "hypotheses": "The universal target assumes dimension at least two, family size at least three, pairwise distinctness and density for every state.",
+          "reviewer": "site-review-QXwzBUTa6-Urf6cd3sUqfv4rg7rHEzvA5V0I_6Rs9k0",
+          "scope": "The reviewed proposition is the printed conjecture for arbitrary finite sets of qudit density matrices, including mixed states. Words can reuse indices.",
+          "source_statement": "The frozen manuscript states Appendix C, Conjecture 1 of arXiv:2608.28985v1 with the page 2 dimension and set-size conventions."
+        },
+        "dependencies": "The frozen Target imports Mathlib and uses its unitary groups, complex positive semidefiniteness, adjoint, list product and trace. Its disproof is separately cited from a fixed TrureTuring commit.",
+        "domains": "Natural d and n index the dimensions and cardinality. Fin d indexes matrix rows and columns, Fin n indexes states and Fin k indexes word positions.",
+        "evidence": {
+          "audit_sha256": "5788684d3586ac758d066d0dac519f7bf0d57eeea6255069dcb6289f828c0c4e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "15148025addcb19a01136c555149bc58edcae311ca30374dfe757be946253425"
+        },
+        "nonvacuity": "The paper’s p. 5 triple of distinct qubit states and the upstream diagonal triple each inhabit the smallest admissible domain and exhibit the two sides separately.",
+        "preparer": "site-publication-66bc3ef4e9158ba75f0e8ea303e2cf2a4168527d",
+        "reviewer": "site-review-QXwzBUTa6-Urf6cd3sUqfv4rg7rHEzvA5V0I_6Rs9k0",
+        "source_sha256": "dd05f35b19031211732f30e996dda0300076cdc430c6d4281013c893f51dda12",
+        "target_digest": "5f4da43bdf4a89511225cf6acac86ff9ece1858dad1c49d23eca99ea9423afc0"
+      },
       "source": {
         "authors": [
           "Yu Guo",
@@ -37,7 +61,7 @@
         "revision": "66bc3ef4e9158ba75f0e8ea303e2cf2a4168527d",
         "sha256": "dd05f35b19031211732f30e996dda0300076cdc430c6d4281013c893f51dda12"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5f4da43bdf4a89511225cf6acac86ff9ece1858dad1c49d23eca99ea9423afc0"
     }
   }

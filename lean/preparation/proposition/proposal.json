@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 2$ and $n\\ge 3$ be integers, and let $\\rho_1,\\ldots,\\rho_n$ be pairwise distinct density matrices on $\\mathbb C^d$.",
+      "id": "domain",
+      "lean_fragment": "∀ (d n : ℕ) (ρ : Fin n → Matrix (Fin d) (Fin d) ℂ),\n    2 ≤ d → 3 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matrices in the set are pairwise distinct.",
+      "id": "distinctness",
+      "lean_fragment": "Function.Injective ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $\\rho_j$ is a Hermitian positive semidefinite $d\\times d$ complex matrix with $\\operatorname{Tr}(\\rho_j)=1$.",
+      "id": "density",
+      "lean_fragment": "∀ j, (ρ j).PosSemidef ∧ (ρ j).trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set is free of set imaginarity if there is a single unitary $U$ such that each $U\\rho_jU^\\dagger$ has real entries.",
+      "id": "common-unitary",
+      "lean_fragment": "∃ U : unitaryGroup (Fin d) ℂ, ∀ j i l,\n        (((U : Matrix (Fin d) (Fin d) ℂ) * ρ j * (U : Matrix (Fin d) (Fin d) ℂ)ᴴ) i l).im = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture 1 as printed asserts that the set is free of set imaginarity if and only if there exist an integer $k$ and indices $i_1,\\ldots,i_k\\in\\{1,\\ldots,n\\}$ such that",
+      "id": "printed-equivalence",
+      "lean_fragment": ").im = 0) ↔\n      ∃ k : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3\\le k\\le\\frac{d(d+1)}{2}",
+      "id": "word-length",
+      "lean_fragment": "∃ k : ℕ, 3 ≤ k ∧ k ≤ d * (d + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Im}\\operatorname{Tr}(\\rho_{i_1}\\rho_{i_2}\\cdots\\rho_{i_k})\\ne 0.",
+      "id": "ordered-trace",
+      "lean_fragment": "∃ w : Fin k → Fin n, ((List.ofFn fun t => ρ (w t)).prod).trace.im ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The indices in the ordered product may repeat.",
+      "id": "word-indices",
+      "lean_fragment": "w : Fin k → Fin n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-66bc3ef4e9158ba75f0e8ea303e2cf2a4168527d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target encodes the biconditional as printed in Appendix C. One direction fails on the paper’s qubit triple, and the fixed TrureTuring refutation uses a diagonal qubit triple for the other direction.",
+      "credit": "Yu Guo, Jiabo Pan, Yuqin Wang and Shuanping Du state Conjecture 1 and provide the nonreal-trace example in arXiv:2608.28985v1. TrureTuring supplies the formal refutation in PrintedConjecture.result.",
+      "motivation": "A common real basis is a property of an entire quantum state set. The paper asks whether that property is characterized by the existence of a bounded ordered product with nonreal trace.",
+      "statement": "Let $d\\ge 2$ and $n\\ge 3$ be integers, and let $\\rho_1,\\ldots,\\rho_n$ be pairwise distinct density matrices on $\\mathbb C^d$. The set is free of set imaginarity if there is a single unitary $U$ such that each $U\\rho_jU^\\dagger$ has real entries.\n\nConjecture 1 as printed asserts that the set is free of set imaginarity if and only if there exist an integer $k$ and indices $i_1,\\ldots,i_k\\in\\{1,\\ldots,n\\}$ such that\n$$\n3\\le k\\le\\frac{d(d+1)}{2}\n\\qquad\\text{and}\\qquad\n\\operatorname{Im}\\operatorname{Tr}(\\rho_{i_1}\\rho_{i_2}\\cdots\\rho_{i_k})\\ne 0.\n$$",
+      "title": "Guo–Pan–Wang–Du Conjecture 1 on set imaginarity (as printed)"
+    },
+    "zh": {
+      "contribution": "Lean 固定附录 C 猜想 1 的印刷双条件。论文的量子比特三态例否证由非实迹推出自由性，TrureTuring 用三个对角量子比特态否证由自由性推出非实迹。",
+      "credit": "猜想 1 及非实迹的三态例出自 Yu Guo、Jiabo Pan、Yuqin Wang 和 Shuanping Du 的 arXiv:2608.28985v1。形式化否证引用 TrureTuring 的 PrintedConjecture.result。",
+      "motivation": "集合虚性取决于是否能在共同基底下把整个态集同时写成实矩阵。原文把此性质与长度有界的有序乘积具有非实迹联系起来。",
+      "statement": "设 $d\\ge 2$、$n\\ge 3$ 为整数，$\\rho_1,\\ldots,\\rho_n$ 是 $\\mathbb C^d$ 上两两不同的密度矩阵。若存在同一个酉矩阵 $U$，使每个 $U\\rho_jU^\\dagger$ 的条目均为实数，则称该态集为集合虚性的自由态集。\n\n印刷版猜想 1 断言，该态集为自由态集，当且仅当存在整数 $k$ 和指标 $i_1,\\ldots,i_k\\in\\{1,\\ldots,n\\}$，使得\n$$\n3\\le k\\le\\frac{d(d+1)}{2}\n\\qquad\\text{且}\\qquad\n\\operatorname{Im}\\operatorname{Tr}(\\rho_{i_1}\\rho_{i_2}\\cdots\\rho_{i_k})\\ne 0.\n$$",
+      "title": "Guo–Pan–Wang–Du 集合虚性猜想 1（印刷版）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-073553-15BE-guo-pan-wang-du-2026-set-imaginarity-conjecture-1",
+  "review_scope": {
+    "boundary_cases": "The first admitted case d = 2 and n = 3 allows only k = 3. The upper endpoint is integral because d and d+1 are consecutive. Singular density matrices are included.",
+    "correspondence": {
+      "conclusion": "A common real basis exists if and only if some ordered product of length from three through d(d+1)/2 inclusive has nonzero imaginary trace.",
+      "correspondence": "Choose coordinates on the Hilbert space, enumerate the set and relabel the paper’s one-based indices by Fin. A common orthonormal basis change can be composed with the chosen unitary.",
+      "definitions": "An injective family of complex positive semidefinite trace-one matrices presents the density-state set. One unitary followed by entrywise reality expresses freeness, and List.ofFn gives the ordered trace word.",
+      "hypotheses": "The universal target assumes dimension at least two, family size at least three, pairwise distinctness and density for every state.",
+      "reviewer": "site-review-QXwzBUTa6-Urf6cd3sUqfv4rg7rHEzvA5V0I_6Rs9k0",
+      "scope": "The reviewed proposition is the printed conjecture for arbitrary finite sets of qudit density matrices, including mixed states. Words can reuse indices.",
+      "source_statement": "The frozen manuscript states Appendix C, Conjecture 1 of arXiv:2608.28985v1 with the page 2 dimension and set-size conventions."
+    },
+    "dependencies": "The frozen Target imports Mathlib and uses its unitary groups, complex positive semidefiniteness, adjoint, list product and trace. Its disproof is separately cited from a fixed TrureTuring commit.",
+    "domains": "Natural d and n index the dimensions and cardinality. Fin d indexes matrix rows and columns, Fin n indexes states and Fin k indexes word positions.",
+    "nonvacuity": "The paper’s p. 5 triple of distinct qubit states and the upstream diagonal triple each inhabit the smallest admissible domain and exhibit the two sides separately.",
+    "preparer": "site-publication-66bc3ef4e9158ba75f0e8ea303e2cf2a4168527d",
+    "reviewer": "site-review-QXwzBUTa6-Urf6cd3sUqfv4rg7rHEzvA5V0I_6Rs9k0",
+    "source_sha256": "dd05f35b19031211732f30e996dda0300076cdc430c6d4281013c893f51dda12",
+    "target_digest": "5f4da43bdf4a89511225cf6acac86ff9ece1858dad1c49d23eca99ea9423afc0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yu Guo",
+      "Jiabo Pan",
+      "Yuqin Wang",
+      "Shuanping Du"
+    ],
+    "locator": "Appendix C, “Set imaginarity of qudit states,” Conjecture 1, printed and PDF p. 11.",
+    "path": "README.md",
+    "prior_credit": "Guo, Pan, Wang, and Du state the conjecture on p. 11. The same preprint computes a nonreal third-order Bargmann invariant for a triple of qubit states in §V, p. 5, and explains in §I, p. 2 that such a triple has set imaginarity. The triple therefore refutes the printed biconditional. TrureTuring supplies a formal refutation via the other implication using three diagonal qubit states.",
+    "revision": "66bc3ef4e9158ba75f0e8ea303e2cf2a4168527d",
+    "sha256": "dd05f35b19031211732f30e996dda0300076cdc430c6d4281013c893f51dda12"
+  },
+  "source_digest": "dd05f35b19031211732f30e996dda0300076cdc430c6d4281013c893f51dda12",
+  "sources": {
+    "README.md": {
+      "sha256": "dd05f35b19031211732f30e996dda0300076cdc430c6d4281013c893f51dda12"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder Matrix\n\n/-- Appendix C, Conjecture 1 of arXiv:2608.28985v1, with the printed polarity. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d n : ℕ) (ρ : Fin n → Matrix (Fin d) (Fin d) ℂ),\n    2 ≤ d → 3 ≤ n → Function.Injective ρ →\n    (∀ j, (ρ j).PosSemidef ∧ (ρ j).trace = 1) →\n    ((∃ U : unitaryGroup (Fin d) ℂ, ∀ j i l,\n        (((U : Matrix (Fin d) (Fin d) ℂ) * ρ j * (U : Matrix (Fin d) (Fin d) ℂ)ᴴ) i l).im = 0) ↔\n      ∃ k : ℕ, 3 ≤ k ∧ k ≤ d * (d + 1) / 2 ∧\n        ∃ w : Fin k → Fin n, ((List.ofFn fun t => ρ (w t)).prod).trace.im ≠ 0)\n",
+    "state": "preparing",
+    "target_digest": "5f4da43bdf4a89511225cf6acac86ff9ece1858dad1c49d23eca99ea9423afc0"
+  },
+  "target_id": "proposition"
+}
