@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-073553-15BE-guo-pan-wang-du-2026-set-imaginarity-conjecture-1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $d\\ge 2$ and $n\\ge 3$ be integers, and let $\\rho_1,\\ldots,\\rho_n$ be pairwise distinct density matrices on $\\mathbb C^d$. The set is free of set imaginarity if there is a single unitary $U$ such that each $U\\rho_jU^\\dagger$ has real entries.\n\nConjecture 1 as printed asserts that the set is free of set imaginarity if and only if there exist an integer $k$ and indices $i_1,\\ldots,i_k\\in\\{1,\\ldots,n\\}$ such that\n$$\n3\\le k\\le\\frac{d(d+1)}{2}\n\\qquad\\text{and}\\qquad\n\\operatorname{Im}\\operatorname{Tr}(\\rho_{i_1}\\rho_{i_2}\\cdots\\rho_{i_k})\\ne 0.\n$$",
+          "title": "Guo–Pan–Wang–Du Conjecture 1 on set imaginarity (as printed)",
+          "value": "The conjecture connects a simultaneous real basis for density matrices to bounded traces of their ordered products. The example in the preprint and the cited Lean refutation exhibit failures of the two printed implications."
+        },
+        "zh": {
+          "statement": "设 $d\\ge 2$、$n\\ge 3$ 为整数，$\\rho_1,\\ldots,\\rho_n$ 是 $\\mathbb C^d$ 上两两不同的密度矩阵。若存在同一个酉矩阵 $U$，使每个 $U\\rho_jU^\\dagger$ 的条目均为实数，则称该态集为集合虚性的自由态集。\n\n印刷版猜想 1 断言，该态集为自由态集，当且仅当存在整数 $k$ 和指标 $i_1,\\ldots,i_k\\in\\{1,\\ldots,n\\}$，使得\n$$\n3\\le k\\le\\frac{d(d+1)}{2}\n\\qquad\\text{且}\\qquad\n\\operatorname{Im}\\operatorname{Tr}(\\rho_{i_1}\\rho_{i_2}\\cdots\\rho_{i_k})\\ne 0.\n$$",
+          "title": "Guo–Pan–Wang–Du 集合虚性猜想 1（印刷版）",
+          "value": "该猜想把密度矩阵的共同实基与长度有界的有序乘积的迹联系起来。预印本中的例子和所引 Lean 否证分别给出印刷版两个蕴含方向的反例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yu Guo",
+          "Jiabo Pan",
+          "Yuqin Wang",
+          "Shuanping Du"
+        ],
+        "locator": "Appendix C, “Set imaginarity of qudit states,” Conjecture 1, printed and PDF p. 11.",
+        "path": "README.md",
+        "prior_credit": "Guo, Pan, Wang, and Du state the conjecture on p. 11. The same preprint computes a nonreal third-order Bargmann invariant for a triple of qubit states in §V, p. 5, and explains in §I, p. 2 that such a triple has set imaginarity. The triple therefore refutes the printed biconditional. TrureTuring supplies a formal refutation via the other implication using three diagonal qubit states.",
+        "revision": "66bc3ef4e9158ba75f0e8ea303e2cf2a4168527d",
+        "sha256": "dd05f35b19031211732f30e996dda0300076cdc430c6d4281013c893f51dda12"
+      },
+      "state": "preparing",
+      "target_digest": "5f4da43bdf4a89511225cf6acac86ff9ece1858dad1c49d23eca99ea9423afc0"
+    }
+  }
 }
